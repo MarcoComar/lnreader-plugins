@@ -44,7 +44,7 @@ class HenNovelTranslations implements Plugin.PluginBase {
   name = 'Hen Novel Translations';
   site = 'https://hennoveltranslations.com';
   icon = 'src/en/hennoveltranslations/icon.png';
-  version = '1.0.3';
+  version = '1.0.4';
 
   private async html(path: string) {
     const response = await fetchApi(this.resolveUrl(path));
@@ -220,6 +220,11 @@ class HenNovelTranslations implements Plugin.PluginBase {
     const url = new URL(path, this.site);
     if (url.origin !== this.site)
       throw new Error('Hen Novel Translations: invalid page address.');
+    if (
+      url.pathname === '/novels/surviving-the-game-as-a-barbarian/' ||
+      url.pathname === '/novels/surviving-the-game-as-a-barbarian'
+    )
+      url.pathname = '/novels/sgb/';
     return url.href;
   }
 }
